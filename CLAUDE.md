@@ -208,3 +208,10 @@ Wait for consent; never auto-create ADRs. Group related decisions (stacks, authe
 
 ## Code Standards
 See `.specify/memory/constitution.md` for code quality, testing, performance, security, and architecture principles.
+
+## Active Technologies
+- Python 3.10+ (ROS 2 Humble Hawksbill), C++ (for performance-critical control loops), JavaScript/TypeScript (for Docusaurus documentation) + ROS 2 Humble Hawksbill, NVIDIA Isaac Sim, Gazebo, Whisper (OpenAI), Docusaurus, Ubuntu 22.04 (001-physical-ai-textbook)
+- Git repository for source code, GitHub Pages for documentation hosting, local simulation environments (001-physical-ai-textbook)
+
+## Recent Changes
+- 001-physical-ai-textbook: Added Python 3.10+ (ROS 2 Humble Hawksbill), C++ (for performance-critical control loops), JavaScript/TypeScript (for Docusaurus documentation) + ROS 2 Humble Hawksbill, NVIDIA Isaac Sim, Gazebo, Whisper (OpenAI), Docusaurus, Ubuntu 22.04

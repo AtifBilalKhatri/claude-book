@@ -1,0 +1,177 @@
+openapi: 3.0.0
+info:
+  title: ROS 2 Nervous System API
+  description: API for managing ROS 2 nodes, topics, and services in the Physical AI textbook
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080
+    description: Local ROS 2 bridge server
+paths:
+  /nodes:
+    get:
+      summary: List all active ROS 2 nodes
+      responses:
+        '200':
+          description: List of active nodes
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    name:
+                      type: string
+                      description: Node name
+                    namespace:
+                      type: string
+                      description: Node namespace
+                    topics:
+                      type: array
+                      items:
+                        type: string
+                      description: Topics the node is subscribed to or publishing
+  /nodes/{node_name}/parameters:
+    get:
+      summary: Get parameters for a specific node
+      parameters:
+        - name: node_name
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Node parameters
+          content:
+            application/json:
+              schema:
+                type: object
+    put:
+      summary: Set parameters for a specific node
+      parameters:
+        - name: node_name
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Parameters updated successfully
+  /topics:
+    get:
+      summary: List all available topics
+      responses:
+        '200':
+          description: List of available topics
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    name:
+                      type: string
+                      description: Topic name
+                    type:
+                      type: string
+                      description: Message type
+                    publishers:
+                      type: integer
+                      description: Number of publishers
+                    subscribers:
+                      type: integer
+                      description: Number of subscribers
+  /topics/{topic_name}/messages:
+    get:
+      summary: Get recent messages from a topic
+      parameters:
+        - name: topic_name
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 10
+      responses:
+        '200':
+          description: Recent messages from the topic
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    timestamp:
+                      type: string
+                      format: date-time
+                    data:
+                      type: object
+  /services:
+    get:
+      summary: List all available services
+      responses:
+        '200':
+          description: List of available services
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    name:
+                      type: string
+                      description: Service name
+                    type:
+                      type: string
+                      description: Service type
+  /services/{service_name}/call:
+    post:
+      summary: Call a ROS 2 service
+      parameters:
+        - name: service_name
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              description: Service request parameters
+      responses:
+        '200':
+          description: Service response
+          content:
+            application/json:
+              schema:
+                type: object
+                description: Service response data
+components:
+  schemas:
+    NodeInfo:
+      type: object
+      properties:
+        name:
+          type: string
+        namespace:
+          type: string
+        topics:
+          type: array
+          items:
+            type: string

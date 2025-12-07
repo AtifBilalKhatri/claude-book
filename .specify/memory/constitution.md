@@ -1,55 +1,41 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+Version change: N/A → 1.0.0
+List of modified principles: N/A (new constitution for robotics textbook)
+Added sections: All principles and sections for Physical AI & Humanoid Robotics textbook
+Removed sections: N/A
+Templates requiring updates: ⚠ pending - .specify/templates/plan-template.md, .specify/templates/spec-template.md, .specify/templates/tasks-template.md
+Follow-up TODOs: None
+-->
+# Physical AI & Humanoid Robotics Textbook Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### Embodied AI Focus
+Focus on robots acting in the physical world with technical feasibility as a core requirement.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### Technical Feasibility
+All code examples must compile on Ubuntu 22.04 and GitHub Pages must build cleanly via Docusaurus.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### Reproducibility & Safety
+Every pipeline must include install steps, commands, and troubleshooting; mandatory E-Stop, torque/velocity limits, sensor safety.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### Academic Standards
+Citation format: APA 7; Sources: ≥ 50% peer-reviewed robotics/AI papers; Style: graduate-level clarity, technical tone.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### Hardware & API Compliance
+Hardware specs must match vendor documentation (NVIDIA, Unitree, Intel RealSense); ROS 2 / Isaac APIs must remain within SDK support boundaries.
 
-### [PRINCIPLE_6_NAME]
+### Module Structure
+Required modules: 1) ROS 2 Nervous System, 2) Digital Twin (Gazebo/Unity/Isaac), 3) AI Perception & Navigation (Isaac + Nav2), 4) Vision-Language-Action (VLA), 5) Capstone: Full humanoid command → plan → navigate → manipulate.
 
+## Success Criteria
+Students must deploy ROS 2 control + locomotion + manipulation, Gazebo/Isaac simulation with sensors, Voice → plan → action pipeline (Whisper + LLM plan); Robot must receive voice command, generate plan, navigate + avoid obstacles, identify target visually, grasp/manipulate object autonomously (Sim → Jetson → Robot).
 
-[PRINCIPLE__DESCRIPTION]
-
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
-
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Development Workflow
+Spec-Kit Plus for specifications, Claude Code for ROS/Isaac scripts, Docusaurus for public documentation, Academic + Robotics QA for accuracy + reproducibility.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+Version-controlled edits only via PR review; Safety-critical chapters require dual approval (simulation + control); ROS 2, Gazebo, Isaac, URDF/SDF compliance required.
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
-
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-12-07 | **Last Amended**: 2025-12-07

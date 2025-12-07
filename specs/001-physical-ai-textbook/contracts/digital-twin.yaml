@@ -1,0 +1,238 @@
+openapi: 3.0.0
+info:
+  title: Digital Twin API
+  description: API for creating and managing digital twins in Gazebo and Isaac Sim
+  version: 1.0.0
+servers:
+  - url: http://localhost:8081
+    description: Digital twin management server
+paths:
+  /digital-twins:
+    get:
+      summary: List all digital twins
+      responses:
+        '200':
+          description: List of digital twins
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                    name:
+                      type: string
+                    platform:
+                      type: string
+                      enum: [gazebo, isaac, both]
+                    status:
+                      type: string
+                      enum: [created, loaded, running, paused, stopped]
+    post:
+      summary: Create a new digital twin
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: Name of the digital twin
+                urdf_path:
+                  type: string
+                  description: Path to URDF file
+                platform:
+                  type: string
+                  enum: [gazebo, isaac, both]
+                simulation_settings:
+                  type: object
+                  description: Platform-specific simulation settings
+      responses:
+        '201':
+          description: Digital twin created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  name:
+                    type: string
+                  platform:
+                    type: string
+                  status:
+                    type: string
+  /digital-twins/{id}:
+    get:
+      summary: Get digital twin details
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Digital twin details
+          content:
+            application/json:
+              schema:
+                type: object
+    put:
+      summary: Update digital twin configuration
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Digital twin updated successfully
+    delete:
+      summary: Delete a digital twin
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Digital twin deleted successfully
+  /digital-twins/{id}/load:
+    post:
+      summary: Load the digital twin into simulation
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Digital twin loaded successfully
+  /digital-twins/{id}/start:
+    post:
+      summary: Start the digital twin simulation
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Digital twin started successfully
+  /digital-twins/{id}/stop:
+    post:
+      summary: Stop the digital twin simulation
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Digital twin stopped successfully
+  /digital-twins/{id}/reset:
+    post:
+      summary: Reset the digital twin to initial state
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Digital twin reset successfully
+  /digital-twins/{id}/sensors:
+    get:
+      summary: Get sensor data from the digital twin
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Sensor data
+          content:
+            application/json:
+              schema:
+                type: object
+  /digital-twins/{id}/control:
+    post:
+      summary: Send control commands to the digital twin
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                joint_commands:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      joint_name:
+                        type: string
+                      position:
+                        type: number
+                      velocity:
+                        type: number
+                      effort:
+                        type: number
+      responses:
+        '200':
+          description: Control commands sent successfully
+components:
+  schemas:
+    DigitalTwin:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        platform:
+          type: string
+          enum: [gazebo, isaac, both]
+        status:
+          type: string
+          enum: [created, loaded, running, paused, stopped]
+        urdf_path:
+          type: string
+        joints:
+          type: array
+          items:
+            type: object
+        links:
+          type: array
+          items:
+            type: object
+        sensors:
+          type: array
+          items:
+            type: object

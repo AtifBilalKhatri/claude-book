@@ -1,0 +1,134 @@
+# ROS 2 Interface Contracts: Physical AI & Humanoid Robotics
+
+## Digital Twin Services
+
+### `/create_digital_twin`
+- **Type**: Service
+- **Request**:
+  - `robot_name` (string): Name of the robot model
+  - `urdf_file` (string): Path to URDF file
+  - `simulation_platform` (string): "gazebo" or "isaac"
+- **Response**:
+  - `success` (bool): True if creation successful
+  - `twin_id` (string): Unique ID of created digital twin
+  - `error_message` (string): Error details if unsuccessful
+
+### `/spawn_robot`
+- **Type**: Service
+- **Request**:
+  - `twin_id` (string): ID of digital twin to spawn
+  - `x` (float): X position in simulation
+  - `y` (float): Y position in simulation
+  - `z` (float): Z position in simulation
+  - `qx` (float): Quaternion X orientation
+  - `qy` (float): Quaternion Y orientation
+  - `qz` (float): Quaternion Z orientation
+  - `qw` (float): Quaternion W orientation
+- **Response**:
+  - `success` (bool): True if spawn successful
+  - `robot_namespace` (string): Namespace for spawned robot topics
+
+## Control Loop Services
+
+### `/start_control_loop`
+- **Type**: Service
+- **Request**:
+  - `loop_type` (string): "walking", "balancing", "grasping"
+  - `robot_namespace` (string): Namespace of target robot
+  - `loop_params` (string): JSON string of loop-specific parameters
+- **Response**:
+  - `success` (bool): True if loop started successfully
+  - `loop_handle` (string): Handle to control loop for management
+
+### `/stop_control_loop`
+- **Type**: Service
+- **Request**:
+  - `loop_handle` (string): Handle of loop to stop
+- **Response**:
+  - `success` (bool): True if loop stopped successfully
+
+## VLA Pipeline Services
+
+### `/process_voice_command`
+- **Type**: Service
+- **Request**:
+  - `audio_data` (string): Base64 encoded audio data or file path
+  - `robot_namespace` (string): Namespace of target robot
+- **Response**:
+  - `success` (bool): True if command processed successfully
+  - `action_plan` (string): JSON string of action steps
+  - `confidence` (float): Confidence level of command interpretation
+
+### `/execute_action_plan`
+- **Type**: Service
+- **Request**:
+  - `action_plan` (string): JSON string of action steps
+  - `robot_namespace` (string): Namespace of target robot
+- **Response**:
+  - `success` (bool): True if execution started successfully
+  - `execution_id` (string): ID for tracking execution progress
+
+## Safety Services
+
+### `/set_safety_parameters`
+- **Type**: Service
+- **Request**:
+  - `robot_namespace` (string): Namespace of target robot
+  - `torque_limits` (string): JSON string of joint torque limits
+  - `velocity_limits` (string): JSON string of joint velocity limits
+  - `position_limits` (string): JSON string of joint position limits
+- **Response**:
+  - `success` (bool): True if parameters set successfully
+
+### `/emergency_stop`
+- **Type**: Service
+- **Request**:
+  - `robot_namespace` (string): Namespace of target robot
+- **Response**:
+  - `success` (bool): True if emergency stop executed
+
+## Simulation Management Services
+
+### `/save_simulation_state`
+- **Type**: Service
+- **Request**:
+  - `state_name` (string): Name to save state as
+  - `description` (string): Optional description of state
+- **Response**:
+  - `success` (bool): True if state saved successfully
+  - `state_id` (string): Unique ID of saved state
+
+### `/load_simulation_state`
+- **Type**: Service
+- **Request**:
+  - `state_id` (string): ID of state to load
+- **Response**:
+  - `success` (bool): True if state loaded successfully
+
+## Topic Interfaces
+
+### `/robot_state` (Topic)
+- **Type**: Publisher/Subscriber
+- **Message Type**: `sensor_msgs/JointState`
+- **Frequency**: 50Hz minimum
+- **Purpose**: Current joint positions, velocities, and efforts
+
+### `/command` (Topic)
+- **Type**: Publisher/Subscriber
+- **Message Type**: `std_msgs/Float64MultiArray`
+- **Purpose**: Joint position/effort commands to robot
+
+### `/camera/image_raw` (Topic)
+- **Type**: Publisher/Subscriber
+- **Message Type**: `sensor_msgs/Image`
+- **Purpose**: Raw camera image for vision processing
+
+### `/audio_input` (Topic)
+- **Type**: Publisher/Subscriber
+- **Message Type**: `audio_common_msgs/AudioData`
+- **Purpose**: Audio input for voice command processing
+
+### `/object_detection` (Topic)
+- **Type**: Publisher/Subscriber
+- **Message Type**: `vision_msgs/Detection2DArray`
+- **Purpose**: Detected objects and their positions

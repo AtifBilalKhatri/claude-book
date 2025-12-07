@@ -1,0 +1,334 @@
+#usda 1.0
+(
+    doc = """A simple humanoid robot scene for Isaac Sim."""
+    metersPerUnit = 0.01
+    upAxis = "Y"
+)
+
+def Xform "World"
+{
+    def Xform "Robot"
+    {
+        # Base link
+        def Xform "BaseLink"
+        {
+            def Cube "visual"
+            {
+                size = 20.0
+                extent = [(-10, -10, -10), (10, 10, 10)]
+                xformOp:translate = (0, 0, 10)
+            }
+            def Cube "collision"
+            {
+                size = 20.0
+                extent = [(-10, -10, -10), (10, 10, 10)]
+                xformOp:translate = (0, 0, 10)
+            }
+        }
+
+        # Torso
+        def Xform "Torso"
+        {
+            def Capsule "visual"
+            {
+                radius = 7.5
+                extent = [(-7.5, -5, -15), (-7.5, 5, 15)]
+                xformOp:translate = (0, 0, 30)
+            }
+            def Capsule "collision"
+            {
+                radius = 7.5
+                extent = [(-7.5, -5, -15), (-7.5, 5, 15)]
+                xformOp:translate = (0, 0, 30)
+            }
+        }
+
+        # Head
+        def Xform "Head"
+        {
+            def Sphere "visual"
+            {
+                radius = 10.0
+                xformOp:translate = (0, 0, 50)
+            }
+            def Sphere "collision"
+            {
+                radius = 10.0
+                xformOp:translate = (0, 0, 50)
+            }
+        }
+
+        # Neck joint
+        def Xform "NeckJoint"
+        {
+            xformOp:translate = (0, 0, 35)
+        }
+
+        # Left shoulder
+        def Xform "LeftShoulder"
+        {
+            def Capsule "visual"
+            {
+                radius = 3.0
+                extent = [(-3, -3, -5), (3, 3, 5)]
+                xformOp:translate = (10, 5, 40)
+            }
+            def Capsule "collision"
+            {
+                radius = 3.0
+                extent = [(-3, -3, -5), (3, 3, 5)]
+                xformOp:translate = (10, 5, 40)
+            }
+        }
+
+        # Left upper arm
+        def Xform "LeftUpperArm"
+        {
+            def Capsule "visual"
+            {
+                radius = 2.5
+                extent = [(-2.5, -2.5, -10), (2.5, 2.5, 10)]
+                xformOp:translate = (10, 5, 20)
+            }
+            def Capsule "collision"
+            {
+                radius = 2.5
+                extent = [(-2.5, -2.5, -10), (2.5, 2.5, 10)]
+                xformOp:translate = (10, 5, 20)
+            }
+        }
+
+        # Left lower arm
+        def Xform "LeftLowerArm"
+        {
+            def Capsule "visual"
+            {
+                radius = 2.0
+                extent = [(-2, -2, -10), (2, 2, 10)]
+                xformOp:translate = (10, 5, 0)
+            }
+            def Capsule "collision"
+            {
+                radius = 2.0
+                extent = [(-2, -2, -10), (2, 2, 10)]
+                xformOp:translate = (10, 5, 0)
+            }
+        }
+
+        # Right shoulder
+        def Xform "RightShoulder"
+        {
+            def Capsule "visual"
+            {
+                radius = 3.0
+                extent = [(-3, -3, -5), (3, 3, 5)]
+                xformOp:translate = (10, -5, 40)
+            }
+            def Capsule "collision"
+            {
+                radius = 3.0
+                extent = [(-3, -3, -5), (3, 3, 5)]
+                xformOp:translate = (10, -5, 40)
+            }
+        }
+
+        # Right upper arm
+        def Xform "RightUpperArm"
+        {
+            def Capsule "visual"
+            {
+                radius = 2.5
+                extent = [(-2.5, -2.5, -10), (2.5, 2.5, 10)]
+                xformOp:translate = (10, -5, 20)
+            }
+            def Capsule "collision"
+            {
+                radius = 2.5
+                extent = [(-2.5, -2.5, -10), (2.5, 2.5, 10)]
+                xformOp:translate = (10, -5, 20)
+            }
+        }
+
+        # Right lower arm
+        def Xform "RightLowerArm"
+        {
+            def Capsule "visual"
+            {
+                radius = 2.0
+                extent = [(-2, -2, -10), (2, 2, 10)]
+                xformOp:translate = (10, -5, 0)
+            }
+            def Capsule "collision"
+            {
+                radius = 2.0
+                extent = [(-2, -2, -10), (2, 2, 10)]
+                xformOp:translate = (10, -5, 0)
+            }
+        }
+
+        # Left hip
+        def Xform "LeftHip"
+        {
+            def Capsule "visual"
+            {
+                radius = 4.0
+                extent = [(-4, -4, -5), (4, 4, 5)]
+                xformOp:translate = (-5, 8, 0)
+            }
+            def Capsule "collision"
+            {
+                radius = 4.0
+                extent = [(-4, -4, -5), (4, 4, 5)]
+                xformOp:translate = (-5, 8, 0)
+            }
+        }
+
+        # Left upper leg
+        def Xform "LeftUpperLeg"
+        {
+            def Capsule "visual"
+            {
+                radius = 3.5
+                extent = [(-3.5, -3.5, -15), (3.5, 3.5, 15)]
+                xformOp:translate = (-5, 8, -15)
+            }
+            def Capsule "collision"
+            {
+                radius = 3.5
+                extent = [(-3.5, -3.5, -15), (3.5, 3.5, 15)]
+                xformOp:translate = (-5, 8, -15)
+            }
+        }
+
+        # Left lower leg
+        def Xform "LeftLowerLeg"
+        {
+            def Capsule "visual"
+            {
+                radius = 3.0
+                extent = [(-3, -3, -15), (3, 3, 15)]
+                xformOp:translate = (-5, 8, -30)
+            }
+            def Capsule "collision"
+            {
+                radius = 3.0
+                extent = [(-3, -3, -15), (3, 3, 15)]
+                xformOp:translate = (-5, 8, -30)
+            }
+        }
+
+        # Left foot
+        def Xform "LeftFoot"
+        {
+            def Cube "visual"
+            {
+                size = 15.0
+                extent = [(-7.5, -4, -2.5), (7.5, 4, 2.5)]
+                xformOp:translate = (-2.5, 8, -45)
+            }
+            def Cube "collision"
+            {
+                size = 15.0
+                extent = [(-7.5, -4, -2.5), (7.5, 4, 2.5)]
+                xformOp:translate = (-2.5, 8, -45)
+            }
+        }
+
+        # Right hip
+        def Xform "RightHip"
+        {
+            def Capsule "visual"
+            {
+                radius = 4.0
+                extent = [(-4, -4, -5), (4, 4, 5)]
+                xformOp:translate = (-5, -8, 0)
+            }
+            def Capsule "collision"
+            {
+                radius = 4.0
+                extent = [(-4, -4, -5), (4, 4, 5)]
+                xformOp:translate = (-5, -8, 0)
+            }
+        }
+
+        # Right upper leg
+        def Xform "RightUpperLeg"
+        {
+            def Capsule "visual"
+            {
+                radius = 3.5
+                extent = [(-3.5, -3.5, -15), (3.5, 3.5, 15)]
+                xformOp:translate = (-5, -8, -15)
+            }
+            def Capsule "collision"
+            {
+                radius = 3.5
+                extent = [(-3.5, -3.5, -15), (3.5, 3.5, 15)]
+                xformOp:translate = (-5, -8, -15)
+            }
+        }
+
+        # Right lower leg
+        def Xform "RightLowerLeg"
+        {
+            def Capsule "visual"
+            {
+                radius = 3.0
+                extent = [(-3, -3, -15), (3, 3, 15)]
+                xformOp:translate = (-5, -8, -30)
+            }
+            def Capsule "collision"
+            {
+                radius = 3.0
+                extent = [(-3, -3, -15), (3, 3, 15)]
+                xformOp:translate = (-5, -8, -30)
+            }
+        }
+
+        # Right foot
+        def Xform "RightFoot"
+        {
+            def Cube "visual"
+            {
+                size = 15.0
+                extent = [(-7.5, -4, -2.5), (7.5, 4, 2.5)]
+                xformOp:translate = (-2.5, -8, -45)
+            }
+            def Cube "collision"
+            {
+                size = 15.0
+                extent = [(-7.5, -4, -2.5), (7.5, 4, 2.5)]
+                xformOp:translate = (-2.5, -8, -45)
+            }
+        }
+    }
+
+    # Environment
+    def Xform "GroundPlane"
+    {
+        def Plane "visual"
+        {
+            size = 100.0
+            xformOp:translate = (0, 0, -50)
+        }
+        def Plane "collision"
+        {
+            size = 100.0
+            xformOp:translate = (0, 0, -50)
+        }
+    }
+
+    # Lighting
+    def DistantLight "KeyLight"
+    {
+        intensity = 3000
+        color = (0.8, 0.8, 0.8)
+        xformOp:rotateXYZ = (45, 45, 0)
+    }
+
+    def DomeLight "DomeLight"
+    {
+        intensity = 1.0
+        color = (1.0, 1.0, 1.0)
+    }
+}
